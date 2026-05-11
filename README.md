@@ -1,93 +1,82 @@
-# Desafio Java — Tratamento de Exceções
+<h1>Desafio Java — Tratamento de Exceções</h1> 
 
-## Objetivo
+## Desenvolvimento do projeto 
 
-Desenvolver uma aplicação em **Java** que simule um pequeno sistema bancário via terminal, aplicando boas práticas de **tratamento de exceções**, validação de dados e organização de código.
+Desenvolvimento deste projeto foi realizado *JAVA PURO*, com foco em praticar conceitos fundamentais de programação orientada a objetos,
+tramento de execução e persistência de dados utilizando JDBC e bando H2.
+---
+
+O projeto foi estruturado em pacotes para manter a organização e separação de responsabilidades da aplicação.
+Durante o desenvolvimento, a aplicação foi dividida nas seguintes etapas.
 
 ---
 
-## Contexto
+<h4>1 - Estrutura do Projeto</h4>
 
-Em aplicações reais, erros acontecem o tempo todo: entrada inválida, operações indevidas, dados inconsistentes e falhas de negócio.
+Inicialmente foi criado a estrutura base do projeto, separando os pacotes em:
 
-Neste desafio, o objetivo é construir um sistema simples que lide corretamente com essas situações, utilizando exceções de forma clara, organizada e reutilizável.
+* `app`
+* `model`
+* `exceptions`
+* `database`
+* `repository`<br>
+Essa organização permitiu manter o código mais limpo, reutilizável e de fácil manutenção.
+---
+
+<h4>2 - Implementação das Exceções Personalizadas</h4>
+
+Foram desenvolvidas exceções específicas para representar erros de negócio da aplicação:
+
+* `SaldoInsuficienteException`
+* `ValorInvalidoException`
+* `ContaInvalidaException`<br>
+Essas exceções tornam o tratamento de erros mais claro e profissional.
 
 ---
 
-## Funcionalidades
-
-O sistema deve permitir:
-
-- Criar uma conta bancária
-- Realizar depósito
-- Realizar saque
-- Consultar saldo
-- Encerrar aplicação
+<h4>3 - Desenvolvimento da Classe ContaBancaria</h4>
+A classe ´ContaBancaria´ foi criada para representar o modelo principal do sistema.<br>
+* validação do nome do titular;
+* validação do número da conta;
+* validação do saldo inicial;
+* regras de depósito;
+* regras de saque.
 
 ---
 
-## Dados da conta
+<h4>4 - Implementação do Menu Interativo</h4>
 
-Ao criar a conta, solicitar:
-
-- Nome do titular
-- Número da conta
-- Saldo inicial
-
----
-
-## Regras de negócio
-
-- O nome do titular não pode ser vazio
-- O número da conta deve conter apenas números
-- O saldo inicial não pode ser negativo
-- O valor do depósito deve ser maior que zero
-- O valor do saque deve ser maior que zero
-- Não deve ser permitido sacar valor maior que o saldo disponível
+Foi desenvolvido um menu vai terminal utilizando `Scanner`, permitindo ao usuário interagir com o sistema bancãrio.<br>
+As operações disponíveis são:<br>
+* criar conta;
+* realizar depósito;
+* realizar saque;
+* consultar saldo;
+* listar contas;
+* encerrar aplicação.
 
 ---
 
-## Exceções obrigatórias
+<h4>5 - Tratamento de Exceções</h4>
+A aplicação utiliza:<br>
 
-Crie pelo menos **3 exceções personalizadas**.
-
-Exemplos:
-
-- `SaldoInsuficienteException`
-- `ValorInvalidoException`
-- `ContaInvalidaException`
-
+* `try`
+* `catch`
+* `finally`
+* `throw`
+* `throws`<br>
+Para evitar que o sistema seja encerrado ao ocorrer erros.<br>
+Todas as mensagens são exibidas de forma amigável no terminal.
+---
+<h4>6 - Persistência de Dados com ´H2´</h4>
+Posteriormente foi implementada a persistência de dados utilizando ´banco H2 e JDBC.´<br>
+Foram criadas:
+* classe de conexão;
+* criação automática da tabela;
+* repository para salvar e listar contas.<br>
+Isso permitiu transformar o projeto em uma aplicação com armazenamento persistente de dados.
 ---
 
-## Requisitos técnicos
+<h4>7 - Integração com ´Git e GitHub´</h4>
+Ao final do desenvolvimento, o projeto foi integrado ao ´GitHub´ utilizando branch própria para versionamento e envio da solução do desafio.
 
-Sua solução deve utilizar:
-
-- `try`
-- `catch`
-- `finally`
-- `throw`
-- `throws`
-
-Também deve:
-
-- Separar a aplicação em classes
-- Organizar o código em pacotes
-- Exibir mensagens amigáveis ao usuário
-- **Não encerrar o programa ao ocorrer erro**
-- Permitir novas operações após tratamento da exceção
-
----
-
-## Estrutura sugerida
-
-```text
-src/
- ├── app/
- │    └── Main.java
- ├── model/
- │    └── ContaBancaria.java
- └── exceptions/
-      ├── SaldoInsuficienteException.java
-      ├── ValorInvalidoException.java
-      └── ContaInvalidaException.java
